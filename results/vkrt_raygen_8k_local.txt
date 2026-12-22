@@ -1,0 +1,15 @@
+vkrt_test 64x64 many=1
+GPU: AMD Radeon RX 7800 XT api=1.4.359 scratchAlign=256 handleSize=32 handleAlign=4 baseAlign=64
+features: AS=1 RT=1 BDA=1
+device created with 9 extensions
+[BUDGET start] heap0 usage=331776 budget=16335783936 heap1 usage=0 budget=16157327360
+BLAS sizes: as=720 buildScratch=312
+TLAS sizes: as=772 buildScratch=324
+scratch addr=0x2026a0000 align=256 (mod=0)
+AS build done
+RT pipeline created
+[BUDGET before-submit] heap0 usage=360448 budget=16335783936 heap1 usage=43536384 budget=16157327360
+vkQueueSubmit rc=0 ms=16.7
+[BUDGET after-submit] heap0 usage=360448 budget=16335783936 heap1 usage=547377152 budget=16157327360
+vkQueueWaitIdle rc=0 ms=0.4 (submit+wait=17.1)
+[BUDGET after-waitidle] heap0 usage=360448 budget=16335783936 heap1 usage=547377152 budget=16157327360

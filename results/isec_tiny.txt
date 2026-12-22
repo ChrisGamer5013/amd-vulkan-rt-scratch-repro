@@ -1,0 +1,23 @@
+vkrt_test 16x16 many=0
+GPU: AMD Radeon RX 7800 XT api=1.4.359 scratchAlign=256 handleSize=32 handleAlign=4 baseAlign=64
+features: AS=1 RT=1 BDA=1
+device created with 9 extensions
+[BUDGET start] heap0 usage=331776 budget=16335783936 heap1 usage=0 budget=16157327360
+BLAS sizes: as=720 buildScratch=312
+TLAS sizes: as=772 buildScratch=324
+scratch addr=0x2026a0000 align=256 (mod=0)
+AS build done
+loading ISEC_SPV=isec_tiny.spv
+added procedural group 3 with intersection stage 3
+creating RT pipeline stages=4 groups=4
+vkCreateRayTracingPipelinesKHR rc=0 pipe=0000026B50438400
+RT pipeline created
+STACK group=0 gen=0 chit=0 any=0 isec=0
+STACK group=1 gen=0 chit=0 any=0 isec=0
+STACK group=2 gen=0 chit=0 any=0 isec=0
+STACK group=3 gen=0 chit=0 any=0 isec=0
+[BUDGET before-submit] heap0 usage=360448 budget=16335783936 heap1 usage=43536384 budget=16157327360
+vkQueueSubmit rc=0 ms=16.8
+[BUDGET after-submit] heap0 usage=360448 budget=16335783936 heap1 usage=548425728 budget=16157327360
+vkQueueWaitIdle rc=0 ms=0.3 (submit+wait=17.0)
+[BUDGET after-waitidle] heap0 usage=360448 budget=16335783936 heap1 usage=548425728 budget=16157327360
