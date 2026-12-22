@@ -10,7 +10,7 @@ category, or AMD Software Adrenalin Bug Report Tool)
 
 ## 1. Summary
 
-On the stock AMD Windows Vulkan driver (Adrenalin 26.11.2), a ray-tracing
+On an unmodified AMD Windows Vulkan driver (Adrenalin 26.11.2), a ray-tracing
 pipeline that contains a procedural intersection shader with large
 function-scope local arrays reserves a multi-GB per-thread scratch area at the
 first `vkCmdTraceRaysKHR` submission. The reservation is driven by the
@@ -18,9 +18,10 @@ worst-case per-thread stack size reported by
 `vkGetRayTracingShaderGroupStackSizeKHR`, multiplied by the GPU's wave slots
 (`stack_bytes * 32 lanes * 1922 wave slots` on Radeon RX 7800 XT).
 
-Two standalone synthetic Vulkan repros are attached, with no Ghost Vulkan
-layer, no driver config overrides (`AMD_CONFIG_DIR` / `AMD_DEBUG_DIR` unset),
-and no AMDVLK standalone package:
+Two standalone synthetic Vulkan repros are attached. Both run directly on an
+unmodified AMD Software: Adrenalin Edition 26.11.2 installation, with no
+driver configuration overrides (`AMD_CONFIG_DIR` and `AMD_DEBUG_DIR` unset)
+and no third-party Vulkan layers:
 
 1. A raygen shader with a dynamic-indexed local array (`float tmp[2048]` /
    `float tmp[8192]`) reserves exactly `stack_bytes * 32 * 1922` bytes of
@@ -53,8 +54,7 @@ reservation is made anyway.
 | Vulkan driver DLL | `amdvlk64.dll` file version **9.2.10.421** (`Radeon Vulkan Driver`, DriverStore `amdvlk.inf_amd64_09bfca2c73bb290a`) |
 | Vulkan API version | 1.4.359 |
 | OS | Windows 11 x64, build **26300.10253** |
-| Driver config | Stock; no `AMD_CONFIG_DIR`, no `AMD_DEBUG_DIR`, no registry overrides |
-| Ghost layer | Not loaded for the synthetic repros |
+| Driver configuration | Default; `AMD_CONFIG_DIR` and `AMD_DEBUG_DIR` unset, no registry overrides |
 
 The synthetic repros are plain Win32/Vulkan executables linked only against
 `vulkan-1.dll`. They enumerate the AMD physical device directly and create
@@ -199,9 +199,9 @@ Please consider one or more of:
 3. Confirming whether a supported driver setting can bound the scratch
    reservation without recompiling the pipeline.
 
-The synthetic repros and all SPIR-V modules are attached. No Ghost Vulkan
-layer is required to reproduce the synthetic results; they run on a stock
-Adrenalin 26.11.2 installation.
+The synthetic repros and all SPIR-V modules are attached. Both run directly
+on an unmodified AMD Software: Adrenalin Edition 26.11.2 installation and do
+not require any third-party layers or runtimes.
 
 ---
 

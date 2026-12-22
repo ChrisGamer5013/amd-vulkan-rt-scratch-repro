@@ -2,13 +2,14 @@
 
 Repository: https://github.com/ChrisGamer5013/amd-vulkan-rt-scratch-repro
 
-Standalone synthetic Vulkan ray-tracing repros for the AMD Windows Vulkan
-driver issue where large function-scope local arrays in a procedural
+Standalone Vulkan ray-tracing programs that reproduce an AMD Windows Vulkan
+driver issue in which large function-scope local arrays in a procedural
 intersection shader cause a multi-GB per-thread scratch reservation at the
 first `vkCmdTraceRaysKHR`.
 
-No Ghost Vulkan layer, no Isaac Sim, and no driver config overrides are
-needed. These binaries run directly on a stock AMD Adrenalin Vulkan driver.
+The repros run directly on an unmodified AMD Software: Adrenalin Edition
+installation. No additional software layers, application runtimes, or driver
+configuration overrides are required.
 
 Tested environment:
 
@@ -94,5 +95,5 @@ cl.exe /nologo /std:c++17 /EHsc /O2 /I"<path-to-vulkan-headers>" vkrt_test.cpp /
 cl.exe /nologo /std:c++17 /EHsc /O2 /I"<path-to-vulkan-headers>" isec_test.cpp /Fe:isec_test.exe
 ```
 
-The prebuilt executables in this folder are statically independent of Ghost
-and only dynamically import `vulkan-1.dll` plus standard Windows runtime DLLs.
+The prebuilt executables are self-contained and dynamically link only against
+`vulkan-1.dll` and standard Windows runtime libraries.
